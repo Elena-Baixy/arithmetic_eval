@@ -1,0 +1,26 @@
+{
+  "Runnable_Percentage": 96.15,
+  "Incorrect_Percentage": 11.54,
+  "Redundant_Percentage": 3.85,
+  "Irrelevant_Percentage": 11.54,
+  "Correction_Rate_Percentage": 0.0,
+  "Issues": {
+    "Runnable_Issues_Exist": true,
+    "Output_Mismatch_Exists": true,
+    "Incorrect_Exists": true,
+    "Redundant_Exists": true,
+    "Irrelevant_Exists": true
+  },
+  "Checklist": {
+    "C1_All_Runnable": "FAIL",
+    "C2_All_Correct": "FAIL",
+    "C3_No_Redundant": "FAIL",
+    "C4_No_Irrelevant": "FAIL"
+  },
+  "Rationale": {
+    "C1_All_Runnable": "FAIL: 1 of 26 blocks is not runnable. parallelogram_ranks.sh line 2 ('python parallelogram_ranks.py --dataset word2vec --with_prefix --') exits with 'unrecognized arguments: --'. All Python functions and all notebook cells ran without error in a uv env with nnsight 0.4.11 / transformers 4.53.2. In the provided env (nnsight 0.8.4) the model loads in float16 and proj_onto_ov raises 'expected scalar type Float but found Half'; the repo pins no versions.",
+    "C2_All_Correct": "FAIL: 3 of 26 blocks are incorrect. (1) get_neighbors: the different-prefix branch calls proj_onto_ov with a wrong signature (TypeError). (2) run_rank_scan: the lens loop is hard-coded to ['all'], so the concept/token rank sweep described in the plan/codewalk is not computed. (3) notebook cell 6 get_number_neighbors_fv does not split lines, giving wrong neighbor counts (antonym 2551 vs 100) and a wrong random baseline in the fvs figures.",
+    "C3_No_Redundant": "FAIL: parallelogram_ranks.sh line 2 duplicates line 1 (same command plus a dangling '--').",
+    "C4_No_Irrelevant": "FAIL: 3 of 26 blocks do not contribute to the plan's experiments: print_logit_lens (never called), all_dot_products (never called, no outputs in cache), and notebook cell 12 (loads rank_results that is never used)."
+  }
+}

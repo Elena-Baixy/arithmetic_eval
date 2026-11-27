@@ -1,0 +1,15 @@
+filter	code_evaluation	2342570
+filter	consistency_evaluation	2342571
+filter	generalization_test	2342572
+filter	replicator_model	2342573
+filter	replicator_evaluator	2342574
+interpdetect	code_evaluation	2342575
+interpdetect	consistency_evaluation	2342576
+interpdetect	generalization_test	2342577
+interpdetect	replicator_model	2342578
+interpdetect	replicator_evaluator	2342579
+arithmetic	code_evaluation	2342580
+arithmetic	consistency_evaluation	2342581
+arithmetic	generalization_test	2342582
+arithmetic	replicator_model	2342583
+arithmetic	replicator_evaluator	2342584

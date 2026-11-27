@@ -1,0 +1,14 @@
+{
+  "Checklist": {
+    "RP1_ImplementationReconstructability": "PASS",
+    "RP2_EnvironmentReproducibility": "PASS",
+    "RP3_DeterminismAndStability": "PASS",
+    "RP4_DemoPresentation": "NA"
+  },
+  "Rationale": {
+    "RP1_ImplementationReconstructability": "Qualified pass. The lens construction, word embedding, nearest-neighbour test, layer sweep and rank sweep were reimplemented from plan.md plus the scripts and reproduce the repo's cached accuracies (2,952/2,952 layer-sweep cells within 9.5e-4; 1,721/1,728 rank-sweep cells within 0.0023). Details absent from the plan and walkthrough (layer grid, prefixes, candidate set, target element, head-score file) are unambiguous in the code. Gaps: the 5-shot ICL baseline has no code (only cache/skylines/*.json), parallelogram_ranks.py ships with the concept/token loop disabled although the cache contains those results, and plan.md's approximate numbers differ from the stored results by up to 0.20. A stricter reading that treats the ICL baseline as a required component would be FAIL.",
+    "RP2_EnvironmentReproducibility": "The provided environment (torch 2.8.0, transformers 4.57.6) loaded meta-llama/Llama-2-7b-hf from the local model cache with no dependency changes; all data and head-score files are in the repo and no external API was needed. The repo has no requirements file, but only torch, transformers and matplotlib are needed. The 5-shot ICL baseline and the head causal scores were read from cache, not regenerated.",
+    "RP3_DeterminismAndStability": "The pipeline has no sampling and needs no seed. Re-running embeddings and lens construction gave bit-identical tensors and identical accuracies. Results match the original cache to within one analogy on the layer sweep. Truncated-SVD results vary by at most 0.0023 against the cache (153 of 1,721 cells). The 7 rank-8 cells that differ by 0.02-0.15 are exactly the 7 cached files whose stored scores are all NaN; the replicated values for them are finite and identical across three SVD backends.",
+    "RP4_DemoPresentation": "The repository is not demo-only; the full experiments were replicated from the scripts, so this item does not apply."
+  }
+}

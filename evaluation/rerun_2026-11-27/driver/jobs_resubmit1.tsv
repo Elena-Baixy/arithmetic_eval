@@ -1,0 +1,8 @@
+filter	code_evaluation	2342645
+interpdetect	code_evaluation	2342646
+interpdetect	generalization_test	2342647
+arithmetic	code_evaluation	2342648
+arithmetic	consistency_evaluation	2342649
+arithmetic	generalization_test	2342650
+arithmetic	replicator_model	2342651
+arithmetic	replicator_evaluator	2342652
